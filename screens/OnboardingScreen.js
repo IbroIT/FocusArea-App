@@ -10,9 +10,7 @@ import {
   Easing,
   Dimensions,
   KeyboardAvoidingView,
-  Platform,
-  TouchableWithoutFeedback,
-  Keyboard
+  Platform
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { theme } from '../utils/theme';
@@ -191,18 +189,17 @@ export default function OnboardingScreen({ navigation }) {
             <Text style={styles.stepHint}>
               Examples: "Complete project by Friday", "Learn new skill monthly", "Improve focus by 50%"
             </Text>
-            <Animated.View style={{ transform: [{ translateX: shakeAnim }] }}>
-              <TextInput
-                style={styles.textArea}
-                placeholder="What are your main productivity goals?"
-                placeholderTextColor="#666"
-                value={goals}
-                onChangeText={setGoals}
-                multiline
-                numberOfLines={6}
-                textAlignVertical="top"
-              />
-            </Animated.View>
+            <TextInput
+              style={styles.textArea}
+              placeholder="What are your main productivity goals?"
+              placeholderTextColor="#666"
+              value={goals}
+              onChangeText={setGoals}
+              multiline
+              numberOfLines={6}
+              textAlignVertical="top"
+              autoFocus={true}
+            />
             {!goals.trim() && (
               <Text style={styles.validationText}>Please enter at least one goal</Text>
             )}
@@ -232,6 +229,7 @@ export default function OnboardingScreen({ navigation }) {
               multiline
               numberOfLines={6}
               textAlignVertical="top"
+              autoFocus={true}
             />
           </Animated.View>
         );
@@ -326,6 +324,7 @@ export default function OnboardingScreen({ navigation }) {
               multiline
               numberOfLines={6}
               textAlignVertical="top"
+              autoFocus={true}
             />
           </Animated.View>
         );
@@ -394,12 +393,12 @@ export default function OnboardingScreen({ navigation }) {
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       keyboardVerticalOffset={Platform.OS === 'ios' ? 60 : 0}
     >
-      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-        <ScrollView 
-          style={styles.scrollView}
-          contentContainerStyle={styles.scrollContent}
-          showsVerticalScrollIndicator={false}
-        >
+      <ScrollView 
+        style={styles.scrollView}
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
+      >
           {/* Progress Bar */}
           <View style={styles.progressContainer}>
             <View style={styles.progressBar}>
@@ -474,9 +473,8 @@ export default function OnboardingScreen({ navigation }) {
             </TouchableOpacity>
           )}
         </ScrollView>
-      </TouchableWithoutFeedback>
-    </KeyboardAvoidingView>
-  );
+      </KeyboardAvoidingView>
+    );
 }
 
 const styles = StyleSheet.create({
